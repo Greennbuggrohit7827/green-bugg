@@ -52,7 +52,7 @@ export default function Leadership() {
 
                 <p className="text-gray-600">{member.role}</p>
 
-                <p className="mt-1 font-semibold text-deepgreen-700">
+                <p className="mt-1 font-semibold text-black">
                   {member.org}
                 </p>
               </div>
@@ -61,7 +61,7 @@ export default function Leadership() {
               <div className="mt-6 flex-1">
                 <h4 className="mb-3 text-lg font-semibold">About</h4>
 
-                <p className="text-sm leading-7 text-charcoal-700">
+                <p className="text-sm leading-7 text-black">
                   {member.about}
                 </p>
               </div>
@@ -71,12 +71,12 @@ export default function Leadership() {
                 <div className="rounded-2xl bg-gray-50 p-4 text-center">
                   <GraduationCap
                     size={24}
-                    className="mx-auto mb-3 text-deepgreen-700"
+                    className="mx-auto mb-3 text-gold-500"
                   />
 
                   <h5 className="font-semibold">Education</h5>
 
-                  <p className="mt-2 text-sm text-gray-600">
+                  <p className="mt-2 text-sm text-gold-500">
                     {member.education}
                   </p>
                 </div>
@@ -84,7 +84,7 @@ export default function Leadership() {
                 <div className="rounded-2xl bg-gray-50 p-4 text-center">
                   <Building2
                     size={24}
-                    className="mx-auto mb-3 text-deepgreen-700"
+                    className="mx-auto mb-3 text-gold-500"
                   />
 
                   <h5 className="font-semibold">Expertise</h5>

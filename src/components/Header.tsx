@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/content";
@@ -8,32 +9,69 @@ import { navLinks } from "@/data/content";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    // Check scroll position immediately when component mounts
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    // Set initial state based on current scroll position
+    handleScroll();
+
+    // Mark component as mounted
+    setMounted(true);
+
+    // Listen for future scroll events
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-offwhite/95 shadow-sm backdrop-blur-sm" : "bg-transparent"
+      className={`sticky top-0 z-50 relative transition-all duration-500 ${
+        // Prevent transparent flash during page refresh
+        !mounted
+          ? "bg-offwhite/95 shadow-sm backdrop-blur-sm"
+          : scrolled
+          ? "bg-offwhite/95 shadow-sm backdrop-blur-sm"
+          : "bg-transparent"
       }`}
     >
       <div className="container-architect flex h-20 items-center justify-between">
+        {/* Logo */}
         <Link href="/" className="group">
-          <div className="flex flex-col leading-none transition duration-300 group-hover:scale-105">
-            <span className="font-display text-3xl font-bold tracking-tight text-deepgreen-800">
-              GreennBugg
-            </span>
-            <span className="mt-1 text-[11px] uppercase tracking-[0.35em] text-gold-600">
-              House Deziign
-            </span>
+          <div className="flex items-center gap-3 transition duration-300 group-hover:scale-105">
+            {/* Circular Logo */}
+            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-gold-500/30 bg-white shadow-md">
+              <Image
+                src="/images/logo.webp"
+                alt="Shivaura Architects Logo"
+                width={64}
+                height={64}
+                priority
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {/* Logo Text */}
+            <div className="flex flex-col leading-none">
+              <span className="font-display text-3xl font-bold tracking-tight text-deepgreen-800">
+                Shivaura
+              </span>
+
+              <span className="mt-1 text-[11px] uppercase tracking-[0.35em] text-gold-600">
+                Architects
+              </span>
+            </div>
           </div>
         </Link>
 
+        {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
           className="hidden items-center gap-9 lg:flex"
@@ -49,10 +87,11 @@ export default function Header() {
           ))}
         </nav>
 
+        {/* Mobile Menu Button */}
         <button
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close Menu" : "Open Menu"}
-          onClick={() => setMenuOpen((o) => !o)}
+          onClick={() => setMenuOpen((open) => !open)}
           type="button"
           className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition hover:bg-gray-100 lg:hidden"
         >
@@ -60,6 +99,7 @@ export default function Header() {
         </button>
       </div>
 
+      {/* Mobile Navigation */}
       {menuOpen && (
         <nav
           aria-label="Mobile Navigation"

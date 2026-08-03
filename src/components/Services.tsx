@@ -33,10 +33,14 @@ export default function Services() {
     <section id="services" className="section-padding bg-beige/40">
       <div className="container-architect">
         <div className="mb-12 max-w-2xl">
-          <span className="eyebrow">What We Do</span>
-          <h2 className="mb-4 text-3xl font-semibold leading-tight text-charcoal-900 sm:text-4xl">
+          <span className="eyebrow text-gold-500">
+            What We Do
+          </span>
+
+          <h2 className="mb-4 text-3xl font-semibold leading-tight text-black sm:text-4xl">
             Our Architecture &amp; Design Services
           </h2>
+
           <p className="leading-relaxed text-charcoal-800/70">
             Complete design solutions for residential and commercial spaces —
             from the first floor plan sketch to the final 3D visualisation.
@@ -46,23 +50,37 @@ export default function Services() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = iconMap[service.icon];
+
             return (
               <div
                 key={service.title}
-                className="group flex h-full flex-col border border-charcoal-900/10 bg-offwhite p-7 transition-colors duration-300 hover:border-deepgreen-700/40"
+                className="group flex h-full flex-col rounded-lg border border-gold-500/20 bg-offwhite p-7 shadow-sm transition-all duration-300 hover:border-gold-500 hover:shadow-lg"
               >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center bg-deepgreen-700/10 text-deepgreen-700 transition-colors duration-300 group-hover:bg-deepgreen-700 group-hover:text-offwhite">
-                  <Icon size={22} aria-hidden="true" />
+                {/* Icon */}
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-gold-500/10 text-gold-500 transition-all duration-300 group-hover:bg-gold-500 group-hover:text-white">
+                  <Icon size={24} aria-hidden="true" />
                 </div>
-                <h3 className="font-display mb-2 text-lg font-semibold text-charcoal-900">
+
+                {/* Title */}
+                <h3 className="mb-3 font-display text-xl font-semibold text-black transition-colors duration-300 group-hover:text-black">
                   {service.title}
                 </h3>
+
+                {/* Description */}
                 <p className="mb-6 flex-1 text-sm leading-relaxed text-charcoal-800/70">
                   {service.description}
                 </p>
-                <Link href={service.href} className="link-underline text-sm">
+
+                {/* Button */}
+                <Link
+                  href={service.href}
+                  className="inline-flex items-center gap-2 font-medium text-black transition-all duration-300 hover:text-black"
+                >
                   Learn More
-                  <ArrowRight size={15} aria-hidden="true" />
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
                 </Link>
               </div>
             );
