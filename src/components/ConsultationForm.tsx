@@ -1,22 +1,44 @@
 "use client";
 
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { User, Phone, ChevronDown } from "lucide-react";
 import { cities } from "@/data/content";
 
 export default function ConsultationForm() {
   const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     setSubmitting(true);
 
-    setTimeout(() => setSubmitting(false), 800);
+    const form = e.currentTarget;
+
+    try {
+      await emailjs.send(
+        "YOUR_SERVICE_ID", // Replace with your Service ID
+        "YOUR_TEMPLATE_ID", // Replace with your Template ID
+        {
+          fullName: (form.fullName as HTMLInputElement).value,
+          phone: (form.phone as HTMLInputElement).value,
+          city: (form.city as HTMLSelectElement).value,
+        },
+        "YOUR_PUBLIC_KEY" // Replace with your Public Key
+      );
+
+      alert("Form submitted successfully!");
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      alert("Failed to send. Please try again.");
+    }
+
+    setSubmitting(false);
   }
 
   return (
     <div className="relative overflow-hidden rounded-[18px] bg-white shadow-[0_12px_35px_rgba(0,0,0,0.18)]">
-      {/* Badge */}
       <div className="absolute -top-3 right-4">
         <div className="rounded-bl-xl rounded-tr-xl rounded-tl-xl bg-gold-500 px-4 py-1.5">
           <span className="text-xs font-semibold text-white">
@@ -69,8 +91,8 @@ export default function ConsultationForm() {
 
             <select
               name="city"
-              defaultValue=""
               required
+              defaultValue=""
               className="h-10 w-full appearance-none rounded-lg border border-[#1F3B6D] bg-white px-10 text-xs outline-none focus:border-gold-500"
             >
               <option value="" disabled>
@@ -93,7 +115,7 @@ export default function ConsultationForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="h-10 w-full rounded-lg bg-gold-500 text-xs font-semibold uppercase tracking-wide text-white transition hover:bg-gold-600"
+            className="h-10 w-full rounded-lg bg-gold-500 text-xs font-semibold uppercase tracking-wide text-white hover:bg-gold-600"
           >
             {submitting ? "Sending..." : "LET'S BUILD YOUR DREAM"}
           </button>

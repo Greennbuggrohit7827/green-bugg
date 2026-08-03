@@ -28,8 +28,8 @@ const serviceLinks = [
 ];
 
 const socials = [
-  { label: "Instagram", href: "https://instagram.com/greennbugg", icon: Instagram },
-  { label: "Facebook", href: "https://facebook.com/greennbugg", icon: Facebook },
+  { label: "Instagram", href: "https://www.instagram.com/greenn_bugg_house_deziign?igsh=bTBqMTIxeTdud3k3", icon: Instagram },
+  { label: "Facebook", href: "https://www.facebook.com/share/1BG2zyaMYK/", icon: Facebook },
   { label: "YouTube", href: "https://youtube.com/@greennbugg", icon: Youtube },
   { label: "LinkedIn", href: "https://linkedin.com/company/greennbugg", icon: Linkedin },
 ];
@@ -109,16 +109,33 @@ export default function Footer() {
           </h3>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-3">
-              <MapPin size={18} className="mt-0.5 shrink-0 text-gold-500" />
-              <span>
-                GreennBugg House Deziign Studio, Sector 62, Noida, Uttar
-                Pradesh 201301
-              </span>
-            </li>
+  <MapPin size={18} className="mt-1 shrink-0 text-gold-500" />
+
+  <div className="space-y-4">
+    <div>
+      <h4 className="font-semibold text-offwhite">Muzaffarpur Office</h4>
+      <p className="text-offwhite/70">
+        Umanagar, Near SKMCH HP Petrol Pump,
+        <br />
+        Muzaffarpur, Bihar - 842004
+      </p>
+    </div>
+
+    <div>
+      <h4 className="font-semibold text-offwhite">Noida Office</h4>
+      <p className="text-offwhite/70">
+        H-Block, Sector-63,
+        <br />
+        Noida, Uttar Pradesh - 201301
+      </p>
+    </div>
+  </div>
+</li>
             <li className="flex items-center gap-3">
               <Phone size={18} className="shrink-0 text-gold-500" />
               <a href="tel:+919000000000" className="transition-colors hover:text-gold-500">
-                +91 90000 00000
+                +91 6203740886 <br/>
+                +91 7827398853
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -127,7 +144,7 @@ export default function Footer() {
                 href="mailto:hello@greennbugg.example"
                 className="transition-colors hover:text-gold-500"
               >
-                hello@greennbugg.example
+                rohitprakash7061@gmail.com
               </a>
             </li>
             <li className="flex items-start gap-3">
