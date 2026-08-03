@@ -8,7 +8,7 @@ export default function Hero() {
     <section className="relative min-h-screen w-full overflow-hidden bg-charcoal-950">
       <div className="absolute inset-0">
         <Image
-          src="/images/luxury-villa-with-water-feature.jpg"
+          src="/images/bg-image.jpeg"
           alt="Luxury Architecture"
           fill
           priority
@@ -21,7 +21,7 @@ export default function Hero() {
       <div className="relative z-10 flex min-h-screen items-start pt-36 lg:pt-44">
         <div className="container-architect w-full">
           <div className="grid items-center gap-16 lg:grid-cols-2">
-            <div className="max-w-xl">
+            <div className="max-w-xl lg:-mt-24">
               <span className="inline-block rounded-full border border-gold-500/40 bg-gold-500/10 px-4 py-2 text-xs uppercase tracking-[0.25em] text-gold-400">
                 Architecture • Interior • Planning
               </span>
@@ -44,9 +44,9 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-sm lg:relative lg:-top-32 lg:ml-auto lg:mr-[-20px]">
-              <ConsultationForm />
-            </div>
+<div className="mx-auto w-full max-w-[300px] lg:relative lg:-top-44 lg:ml-auto lg:mr-0">
+  <ConsultationForm />
+</div>
           </div>
         </div>
       </div>

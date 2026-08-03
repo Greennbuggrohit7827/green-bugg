@@ -14,7 +14,7 @@ export const leadership: LeadershipMember[] = [
     name: "Ar. Rohit Prakash",
     role: "CEO & Founder",
     org: "Greenn Bugg House Deziign",
-    image: "/images/ceo.jpg",
+    image: "/images/ceo.webp",
     about:
       "Ar. Rohit Prakash is a graduate of Apeejay Institute of Technology – School of Architecture & Planning (AIT-SAP), Greater Noida. He founded Greenn Bugg House Deziign with the vision of creating sustainable, functional and timeless architecture that blends innovation with practical living.",
     education: "Bachelor of Architecture (B.Arch)",
@@ -36,7 +36,7 @@ export const leadership: LeadershipMember[] = [
     name: "Khushi Bhardwaj",
     role: "HR Manager",
     org: "Greenn Bugg House Deziign",
-    image: "/images/hr.jpg",
+    image: "/images/hr.webp",
     about:
       "Khushi Bhardwaj is an HR Manager with an MBA in Human Resource Management from Symbiosis Centre for Distance Learning (SCDL), Pune. She is passionate about talent acquisition, employee engagement, and building high-performing teams that contribute to organizational success.",
     education: "MBA (HR), SCDL Pune",
@@ -47,7 +47,7 @@ export const leadership: LeadershipMember[] = [
     name: "Ar. Nidhi Priya",
     role: "Architect",
     org: "Greenn Bugg House Deziign",
-    image: "/images/architec.jpg",
+    image: "/images/architect.webp",
     about:
       "Ar. Nidhi Priya is a graduate of the School of Architecture, Government College of Engineering (GCE), Gaya, Bihar, holding a Bachelor's degree in Architecture. She is driven by a passion for designing spaces that seamlessly integrate functionality, aesthetics, and sustainability while responding thoughtfully to their cultural and environmental context.",
     education: "Bachelor of Architecture (B.Arch)",
