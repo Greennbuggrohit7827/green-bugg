@@ -5,12 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/content";
+import { Bodoni_Moda } from "next/font/google";
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"]
+});
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-
+ 
   useEffect(() => {
     // Check scroll position immediately when component mounts
     const handleScroll = () => {
@@ -59,15 +65,15 @@ export default function Header() {
             </div>
 
             {/* Logo Text */}
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-3xl font-bold tracking-tight text-deepgreen-800">
-                Shivaura
-              </span>
+            <div className={`flex flex-col leading-none ${bodoni.className}`}>
+                <span className="text-[34px] font-medium tracking-[0.06em] text-[#111111]">
+                  Shivaura
+                </span>
 
-              <span className="mt-1 text-[11px] uppercase tracking-[0.35em] text-gold-600">
-                Architects
-              </span>
-            </div>
+                <span className="mt-1 text-[11px] uppercase tracking-[0.5em] text-[#b79a67]">
+                  Architects
+                </span>
+              </div>
           </div>
         </Link>
 

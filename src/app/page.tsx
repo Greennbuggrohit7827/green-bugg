@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Leadership from "@/components/Leadership";
 import Services from "@/components/Services";
+import Projects from "@/components/Projects"; 
 import Process from "@/components/Process";
 import WhyUs from "@/components/WhyUs";
 import FAQ from "@/components/FAQ";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <About />
       <Leadership />
       <Services />
+      <Projects />      
       <Process />
       <WhyUs />
       <FAQ />
